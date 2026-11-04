@@ -1,5 +1,16 @@
-USE [Employees]
+-- Create database
+IF DB_ID('Employees') IS NULL
+CREATE DATABASE Employees;
 GO
+
+USE Employees;
+GO
+
+-- Drop tables if they exist
+DROP TABLE IF EXISTS Employees;
+DROP TABLE IF EXISTS Departments;
+GO
+
 
 CREATE TABLE Departments (
     DepartmentID INT IDENTITY(1,1) PRIMARY KEY,
