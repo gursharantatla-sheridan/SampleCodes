@@ -22,7 +22,7 @@ CREATE TABLE Employees (
     Name VARCHAR(100) NOT NULL,
     Address VARCHAR(200) NOT NULL,
     HireDate DATE NOT NULL,
-    DepartmentID INT FOREIGN KEY REFERENCES Departments(DepartmentID),
+    DepartmentID INT FOREIGN KEY REFERENCES Departments(DepartmentID) ON DELETE CASCADE,
     ManagerID INT NOT NULL,
     IsManager BIT NOT NULL
 );
