@@ -13,9 +13,9 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
         new Product { ProductId = 2, ProductName = "Tablet", Price = 600, CategoryId = 1 },
         new Product { ProductId = 3, ProductName = "Dishwasher", Price = 800, CategoryId = 2 },
         new Product { ProductId = 4, ProductName = "Refrigerator", Price = 1000, CategoryId = 2 },
-        new Product { ProductId = 4, ProductName = "Jacket", Price = 120, CategoryId = 3 },
-        new Product { ProductId = 5, ProductName = "Jeans", Price = 50, CategoryId = 3 },
-        new Product { ProductId = 6, ProductName = "Fiction Novel", Price = 20, CategoryId = 4 },
-        new Product { ProductId = 7, ProductName = "Tennis Racket", Price = 150, CategoryId = 5 }
+        new Product { ProductId = 5, ProductName = "Jacket", Price = 120, CategoryId = 3 },
+        new Product { ProductId = 6, ProductName = "Jeans", Price = 50, CategoryId = 3 },
+        new Product { ProductId = 7, ProductName = "Fiction Novel", Price = 20, CategoryId = 4 },
+        new Product { ProductId = 8, ProductName = "Tennis Racket", Price = 150, CategoryId = 5 }
     );
 }
