@@ -1,51 +1,46 @@
 @page "/products/edit/{id:int}"
+@rendermode InteractiveServer
 
 @inject ProductService ProductService
 @inject NavigationManager Navigation
 
-@rendermode InteractiveServer
-
 <h3>Edit Product</h3>
 
-@if (product == null) {
-    <p>Product not found</p>
-}
-else {
-    <EditForm Model="product" OnValidSubmit="Save" FormName="EditProductForm">
-        <div class="mb-3">
-            <label>Name:</label>
-            <InputText class="form-control" @bind-Value="product.ProductName" />
-        </div>
+<EditForm Model="product" OnValidSubmit="Save" FormName="EditProductForm">
+    <div class="mb-3">
+        <label>Name:</label>
+        <InputText class="form-control" @bind-Value="product.ProductName" />
+    </div>
 
-        <div class="mb-3">
-            <label>Price:</label>
-            <InputNumber class="form-control" @bind-Value="product.Price" />
-        </div>
+    <div class="mb-3">
+        <label>Price:</label>
+        <InputNumber class="form-control" @bind-Value="product.Price" />
+    </div>
 
-        <!-- Category dropdown -->
-        <div class="mb-3">
-            <label>Category:</label>
-            <InputSelect class="form-select" @bind-Value="product.CategoryId">
-                <option value="-1">-- Select a Category --</option>
-                @foreach (var cat in categories)
-                {
-                    <option value="@cat.CategoryId">@cat.CategoryName</option>
-                }
-            </InputSelect>
-        </div>
+    <!-- Category dropdown -->
+    <div class="mb-3">
+        <label>Category:</label>
+        <InputSelect class="form-select" @bind-Value="product.CategoryId">
+            <option value="-1">-- Select a Category --</option>
+            @foreach (var cat in categories)
+            {
+                <option value="@cat.CategoryId">@cat.CategoryName</option>
+            }
+        </InputSelect>
+    </div>
 
-        <div class="d-flex gap-2">
-            <button class="btn btn-success" type="submit">Update</button>
-            <button class="btn btn-danger" type="button" @onclick="Cancel">Cancel</button>
-        </div>
-    </EditForm>
-}
+    <div class="d-flex gap-2">
+        <button class="btn btn-success" type="submit">Update</button>
+        <button class="btn btn-danger" type="button" @onclick="Cancel">Cancel</button>
+    </div>
+</EditForm>
+
 
 @code {
     [Parameter]
     public int Id { get; set; }
 
-    private Product? product;
+    private Product? product = new();
     private List<Category> categories = new();
 
     protected override async Task OnInitializedAsync()
@@ -54,7 +49,8 @@ else {
 
         if (product == null)
         {
-            // Could optionally redirect or show an error
+            // if ID doesn't exist, product will be null
+            // then redirect user back to list of products
             Navigation.NavigateTo("/products");
         }
 
