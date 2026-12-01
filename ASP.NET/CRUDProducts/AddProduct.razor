@@ -1,9 +1,8 @@
 @page "/products/add"
+@rendermode InteractiveServer
 
 @inject ProductService ProductService
 @inject NavigationManager Navigation
-
-@rendermode InteractiveServer
 
 <h3>Add Product</h3>
 
@@ -35,6 +34,7 @@
         <button class="btn btn-danger" type="button" @onclick="Cancel">Cancel</button>
     </div>
 </EditForm>
+
 
 @code {
     private Product product = new();
